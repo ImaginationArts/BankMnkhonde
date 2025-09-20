@@ -611,7 +611,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   repaymentButton: {
-    backgroundColor: '#22c55e',
+    backgroundColor: '#1e40af',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

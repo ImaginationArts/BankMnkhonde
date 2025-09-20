@@ -18,6 +18,13 @@ import { Member } from '../types';
 const MembersScreen: React.FC = () => {
   const { members, addMember, updateMember, deleteMember, recordShareContribution } = useData();
   const { isAdmin, isAccounts, role } = useAuth();
+
+  // Filter members based on search query
+  const filteredMembers = members.filter(member =>
+    member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    member.contact.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    member.role.toLowerCase().includes(searchQuery.toLowerCase())
+  );
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showContributionModal, setShowContributionModal] = useState(false);
@@ -26,6 +33,7 @@ const MembersScreen: React.FC = () => {
   const [showMenuModal, setShowMenuModal] = useState(false);
   const [menuMember, setMenuMember] = useState<Member | null>(null);
   const [contributionType, setContributionType] = useState<'shares' | 'socialFund'>('shares');
+  const [searchQuery, setSearchQuery] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     gender: 'male' as 'male' | 'female',
@@ -699,7 +707,7 @@ const MembersScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Members ({members.length})</Text>
+        <Text style={styles.headerTitle}>Members ({filteredMembers.length})</Text>
         {isAdmin && (
           <TouchableOpacity
             style={styles.addButton}
@@ -710,28 +718,57 @@ const MembersScreen: React.FC = () => {
         )}
       </View>
 
+      {/* Search Bar */}
+      <View style={styles.searchContainer}>
+        <View style={styles.searchInputContainer}>
+          <Ionicons name="search" size={20} color="#9ca3af" style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search members by name, contact, or role..."
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholderTextColor="#9ca3af"
+          />
+          {searchQuery.length > 0 && (
+            <TouchableOpacity
+              style={styles.clearButton}
+              onPress={() => setSearchQuery('')}
+            >
+              <Ionicons name="close-circle" size={20} color="#9ca3af" />
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+
       <ScrollView
         style={styles.content}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        {members.length === 0 ? (
+        {filteredMembers.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons name="people-outline" size={64} color="#9ca3af" />
-            <Text style={styles.emptyStateTitle}>No Members Yet</Text>
-            <Text style={styles.emptyStateSubtitle}>
-              Add your first group member to get started
+            <Text style={styles.emptyStateTitle}>
+              {searchQuery ? 'No Members Found' : 'No Members Yet'}
             </Text>
-            <TouchableOpacity
-              style={styles.emptyStateButton}
-              onPress={() => setShowAddModal(true)}
-            >
-              <Text style={styles.emptyStateButtonText}>Add First Member</Text>
-            </TouchableOpacity>
+            <Text style={styles.emptyStateSubtitle}>
+              {searchQuery 
+                ? 'Try adjusting your search terms'
+                : 'Add your first group member to get started'
+              }
+            </Text>
+            {!searchQuery && (
+              <TouchableOpacity
+                style={styles.emptyStateButton}
+                onPress={() => setShowAddModal(true)}
+              >
+                <Text style={styles.emptyStateButtonText}>Add First Member</Text>
+              </TouchableOpacity>
+            )}
           </View>
         ) : (
-          members.map((member) => (
+          filteredMembers.map((member) => (
             <MemberCard key={member.id} member={member} />
           ))
         )}
@@ -1270,6 +1307,35 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: '#1f2937',
+  },
+  searchContainer: {
+    backgroundColor: 'white',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb',
+  },
+  searchInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f8fafc',
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  searchIcon: {
+    marginRight: 10,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#1f2937',
+  },
+  clearButton: {
+    marginLeft: 10,
+    padding: 2,
   },
 });
 

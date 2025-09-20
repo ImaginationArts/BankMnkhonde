@@ -87,6 +87,8 @@ const DashboardScreen: React.FC = () => {
       color: '#1e40af',
       legendFontColor: '#7F7F7F',
       legendFontSize: 12,
+      strokeWidth: 2,
+      strokeColor: '#ffffff',
     },
     {
       name: 'Loans',
@@ -94,6 +96,8 @@ const DashboardScreen: React.FC = () => {
       color: '#22c55e',
       legendFontColor: '#7F7F7F',
       legendFontSize: 12,
+      strokeWidth: 2,
+      strokeColor: '#ffffff',
     },
     {
       name: 'Social Fund',
@@ -101,6 +105,8 @@ const DashboardScreen: React.FC = () => {
       color: '#f59e0b',
       legendFontColor: '#7F7F7F',
       legendFontSize: 12,
+      strokeWidth: 2,
+      strokeColor: '#ffffff',
     },
   ];
 
@@ -228,6 +234,9 @@ const DashboardScreen: React.FC = () => {
             backgroundColor="transparent"
             paddingLeft="15"
             style={styles.chart}
+            hasLegend={true}
+            center={[10, 10]}
+            absolute={false}
           />
         </View>
       </View>

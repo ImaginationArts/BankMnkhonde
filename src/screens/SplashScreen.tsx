@@ -76,7 +76,7 @@ const SplashScreen: React.FC = () => {
 
   return (
     <LinearGradient
-      colors={['#059669', '#10b981', '#34d399', '#6ee7b7']}
+      colors={['#1e40af', '#3b82f6', '#60a5fa', '#93c5fd']}
       style={styles.container}
     >
       {/* Background decorative elements */}
@@ -114,7 +114,7 @@ const SplashScreen: React.FC = () => {
             colors={['#ffffff', '#f8fafc']}
             style={styles.logo}
           >
-            <Ionicons name="flower" size={48} color="#059669" />
+            <Ionicons name="flower" size={48} color="#1e40af" />
           </LinearGradient>
           <View style={styles.logoGlow} />
         </Animated.View>
